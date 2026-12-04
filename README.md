@@ -14,6 +14,54 @@ The application allows users to capture an image using the device camera or sele
 - 📊 Display freshness classification and confidence score
 - ⚡ Fast local inference without requiring an internet connection
 
+## Screenshots
+
+### Splash Screen
+
+NilaFresh splash screen displayed when the application is launched.
+
+<img width="468" height="1039" alt="Picture1" src="https://github.com/user-attachments/assets/d855c606-87d4-4ee8-bd14-af50bf29d363" />
+
+---
+
+### Home Screen
+
+The main screen provides information about the application and allows users to start the image analysis process.
+
+<img width="204" height="454" alt="Picture2" src="https://github.com/user-attachments/assets/afc9bbae-6254-49fe-8d3f-92cc4c723a2b" />
+
+---
+
+### Camera Capture
+
+Users can capture a tilapia eye image directly using the device camera.
+
+<img width="204" height="454" alt="Picture3" src="https://github.com/user-attachments/assets/f7787ee4-c47e-4178-b0f7-cd5c7db6c5c8" />
+
+---
+
+### Gallery Selection
+
+Users can select an existing image from the device gallery as an alternative to capturing a new image.
+
+<img width="204" height="454" alt="Picture4" src="https://github.com/user-attachments/assets/6c448701-57cd-460b-9527-d8ac4abbd27e" />
+
+---
+
+### Image Adjustment
+
+Users can adjust the image position, zoom level, and crop area before classification.
+
+<img width="204" height="454" alt="Picture5" src="https://github.com/user-attachments/assets/0f920692-aa68-4f90-8c41-0c5785974cc6" />
+
+---
+
+### Classification Result
+
+The application displays the predicted freshness category, confidence score, and result description.
+
+<img width="204" height="454" alt="Picture6" src="https://github.com/user-attachments/assets/d4c8d80b-6445-416a-b0f0-1cf7a1284272" />
+
 ## Freshness Classification
 
 NilaFresh provides three freshness categories:
@@ -56,7 +104,7 @@ app/src/main/assets/efficientnetb0_fish_freshness.tflite
 
 ### Model Performance
 
-The final model achieved:
+The EfficientNetB0 model achieved the following results on the test dataset:
 
 | Metric | Result |
 |---|---:|
@@ -154,13 +202,3 @@ NilaFresh is designed specifically for classifying **tilapia fish eye images** i
 Images outside the intended object of analysis are outside the scope of the classification system and do not have a dedicated "not a fish eye" class. Therefore, such images may still be mapped to one of the available classes.
 
 The classification result should therefore be considered as an **assistive indication**, rather than a replacement for professional fish freshness assessment.
-
-## Repository Contents
-
-This repository contains the Android application source code and the TensorFlow Lite model required to run NilaFresh.
-
-The dataset and model training files are not included in the repository.
-
-## License
-
-This project is intended for educational and application development purposes.
