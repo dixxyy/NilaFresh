@@ -1,1 +1,166 @@
 # NilaFresh
+
+**NilaFresh** is an Android application for identifying the freshness level of tilapia fish through eye image analysis.
+
+The application allows users to capture an image using the device camera or select an image from the gallery, adjust the image before analysis, and obtain a freshness classification directly on the device.
+
+## Features
+
+- 📷 Capture images using the device camera
+- 🖼️ Select images from the gallery
+- 🔍 Zoom and adjust the selected image
+- ✂️ Crop the image before classification
+- 🤖 On-device image classification
+- 📊 Display freshness classification and confidence score
+- ⚡ Fast local inference without requiring an internet connection
+
+## Freshness Classification
+
+NilaFresh provides three freshness categories:
+
+| Class | Description |
+|---|---|
+| **Sangat Segar** | Fish eye characteristics indicate a very fresh condition |
+| **Segar** | Fish eye characteristics indicate a fresh condition |
+| **Tidak Segar** | Fish eye characteristics indicate a less fresh condition |
+
+## Technology Stack
+
+- **Kotlin**
+- **Jetpack Compose**
+- **CameraX**
+- **TensorFlow Lite**
+- **EfficientNetB0**
+- **Navigation Compose**
+- **Coil**
+
+The application performs image classification directly on the Android device using a TensorFlow Lite model.
+
+## Model
+
+NilaFresh uses an **EfficientNetB0** image classification model optimized for on-device inference.
+
+The model receives a fish-eye image with an input size of **224 × 224 pixels** and produces a prediction for three freshness classes:
+
+```text
+0 → Sangat Segar
+1 → Segar
+2 → Tidak Segar
+```
+
+The trained model is included in the Android project as a TensorFlow Lite model:
+
+```text
+app/src/main/assets/efficientnetb0_fish_freshness.tflite
+```
+
+### Model Performance
+
+The final model achieved:
+
+| Metric | Result |
+|---|---:|
+| Test Accuracy | **81.25%** |
+| Macro Precision | **83.85%** |
+| Macro Recall | **79.71%** |
+| Macro F1-Score | **80.37%** |
+
+These results represent the performance of the model on the test dataset and are provided as a reference for the application component.
+
+## Dataset
+
+The model was trained using the **IKAN NILA Dataset** from Roboflow.
+
+The dataset contains images of tilapia fish eyes divided into three freshness categories:
+
+- Sangat Segar
+- Segar
+- Tidak Segar
+
+The dataset itself is not included in this repository.
+
+## Project Structure
+
+```text
+NilaFresh/
+├── app/
+│   └── src/
+│       └── main/
+│           ├── java/
+│           ├── res/
+│           └── assets/
+│               └── efficientnetb0_fish_freshness.tflite
+├── gradle/
+├── build.gradle.kts
+├── settings.gradle.kts
+└── README.md
+```
+
+## Requirements
+
+To build and run NilaFresh, you need:
+
+- Android Studio
+- Android SDK
+- Android device or emulator
+- Android 7.0 (API 24) or higher
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/dixxyy/NilaFresh.git
+```
+
+### 2. Open the project
+
+Open the cloned project using **Android Studio**.
+
+### 3. Sync the project
+
+Allow Android Studio to synchronize the Gradle dependencies.
+
+### 4. Run the application
+
+Connect an Android device with USB debugging enabled or use an Android emulator, then run the application from Android Studio.
+
+## How It Works
+
+The basic application workflow is:
+
+```text
+Camera / Gallery
+       ↓
+Image Selection
+       ↓
+Crop & Adjustment
+       ↓
+Image Preprocessing
+       ↓
+TensorFlow Lite Model
+       ↓
+Freshness Classification
+       ↓
+Result & Confidence
+```
+
+All image classification is performed locally on the Android device.
+
+## Limitations
+
+NilaFresh is designed specifically for classifying **tilapia fish eye images** into the three available freshness categories.
+
+Images outside the intended object of analysis are outside the scope of the classification system and do not have a dedicated "not a fish eye" class. Therefore, such images may still be mapped to one of the available classes.
+
+The classification result should therefore be considered as an **assistive indication**, rather than a replacement for professional fish freshness assessment.
+
+## Repository Contents
+
+This repository contains the Android application source code and the TensorFlow Lite model required to run NilaFresh.
+
+The dataset and model training files are not included in the repository.
+
+## License
+
+This project is intended for educational and application development purposes.
