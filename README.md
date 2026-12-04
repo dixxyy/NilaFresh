@@ -215,3 +215,9 @@ NilaFresh is designed specifically for classifying **tilapia fish eye images** i
 Images outside the intended object of analysis are outside the scope of the classification system and do not have a dedicated "not a fish eye" class. Therefore, such images may still be mapped to one of the available classes.
 
 The classification result should therefore be considered as an **assistive indication**, rather than a replacement for professional fish freshness assessment.
+
+## Copyright
+
+© 2026 Dicky Saputra. All rights reserved.
+
+This project and its source code are provided for educational and demonstration purposes. No permission is granted to reproduce, modify, distribute, or use the source code for other purposes without prior written permission from the author.
