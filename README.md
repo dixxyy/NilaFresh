@@ -20,7 +20,9 @@ The application allows users to capture an image using the device camera or sele
 
 NilaFresh splash screen displayed when the application is launched.
 
-<img width="468" height="1039" alt="Picture1" src="https://github.com/user-attachments/assets/d855c606-87d4-4ee8-bd14-af50bf29d363" />
+<p align="center">
+  <img width="220" alt="Splash Screen" src="https://github.com/user-attachments/assets/d855c606-87d4-4ee8-bd14-af50bf29d363" />
+</p>
 
 ---
 
@@ -28,7 +30,9 @@ NilaFresh splash screen displayed when the application is launched.
 
 The main screen provides information about the application and allows users to start the image analysis process.
 
-<img width="204" height="454" alt="Picture2" src="https://github.com/user-attachments/assets/afc9bbae-6254-49fe-8d3f-92cc4c723a2b" />
+<p align="center">
+  <img width="220" alt="Home Screen" src="https://github.com/user-attachments/assets/afc9bbae-6254-49fe-8d3f-92cc4c723a2b" />
+</p>
 
 ---
 
@@ -36,7 +40,9 @@ The main screen provides information about the application and allows users to s
 
 Users can capture a tilapia eye image directly using the device camera.
 
-<img width="204" height="454" alt="Picture3" src="https://github.com/user-attachments/assets/f7787ee4-c47e-4178-b0f7-cd5c7db6c5c8" />
+<p align="center">
+  <img width="220" alt="Camera Capture" src="https://github.com/user-attachments/assets/f7787ee4-c47e-4178-b0f7-cd5c7db6c5c8" />
+</p>
 
 ---
 
@@ -44,7 +50,9 @@ Users can capture a tilapia eye image directly using the device camera.
 
 Users can select an existing image from the device gallery as an alternative to capturing a new image.
 
-<img width="204" height="454" alt="Picture4" src="https://github.com/user-attachments/assets/6c448701-57cd-460b-9527-d8ac4abbd27e" />
+<p align="center">
+  <img width="220" alt="Gallery Selection" src="https://github.com/user-attachments/assets/6c448701-57cd-460b-9527-d8ac4abbd27e" />
+</p>
 
 ---
 
@@ -52,7 +60,9 @@ Users can select an existing image from the device gallery as an alternative to 
 
 Users can adjust the image position, zoom level, and crop area before classification.
 
-<img width="204" height="454" alt="Picture5" src="https://github.com/user-attachments/assets/0f920692-aa68-4f90-8c41-0c5785974cc6" />
+<p align="center">
+  <img width="220" alt="Image Adjustment" src="https://github.com/user-attachments/assets/0f920692-aa68-4f90-8c41-0c5785974cc6" />
+</p>
 
 ---
 
@@ -60,7 +70,10 @@ Users can adjust the image position, zoom level, and crop area before classifica
 
 The application displays the predicted freshness category, confidence score, and result description.
 
-<img width="204" height="454" alt="Picture6" src="https://github.com/user-attachments/assets/d4c8d80b-6445-416a-b0f0-1cf7a1284272" />
+<p align="center">
+  <img width="220" alt="Classification Result" src="https://github.com/user-attachments/assets/d4c8d80b-6445-416a-b0f0-1cf7a1284272" />
+</p>
+
 
 ## Freshness Classification
 
