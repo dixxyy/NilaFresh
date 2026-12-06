@@ -115,6 +115,14 @@ The trained model is included in the Android project as a TensorFlow Lite model:
 app/src/main/assets/efficientnetb0_fish_freshness.tflite
 ```
 
+### Model Training
+
+The EfficientNetB0 model was developed and evaluated using a dedicated training notebook covering dataset preparation, preprocessing, data augmentation, model training, evaluation, and TensorFlow Lite conversion.
+
+[Training Notebook](./model/training_efficientnetb0.ipynb)
+
+The resulting TensorFlow Lite model is integrated into the Android application for on-device freshness classification.
+
 ### Model Performance
 
 The EfficientNetB0 model achieved the following results on the test dataset:
@@ -151,6 +159,8 @@ NilaFresh/
 │           ├── res/
 │           └── assets/
 │               └── efficientnetb0_fish_freshness.tflite
+├── model/
+│   └── training_efficientnetb0.ipynb
 ├── gradle/
 ├── build.gradle.kts
 ├── settings.gradle.kts
