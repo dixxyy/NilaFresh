@@ -13,7 +13,7 @@ class FishFreshnessClassifier(
 ) {
 
     companion object {
-        private const val MODEL_NAME = "efficientnetb0_fish_freshness.tflite"
+        private const val MODEL_NAME = "efficientnetb0_ft70.tflite"
         private const val INPUT_SIZE = 224
         private const val NUM_CLASSES = 3
 
