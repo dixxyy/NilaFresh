@@ -1,18 +1,18 @@
 # NilaFresh
 
-**NilaFresh** is an Android application for identifying the freshness level of tilapia fish through fish-eye image analysis.
+**NilaFresh** is an Android application for classifying the freshness level of tilapia fish based on fish-eye images.
 
-The application allows users to capture an image using the device camera or select an image from the gallery, adjust the image before analysis, and obtain a freshness classification directly on the Android device.
+The application allows users to capture an image using the device camera or select an image from the gallery, adjust the image before classification, and obtain the classification result directly on the Android device.
 
 ## Features
 
-- 📷 Capture images using the device camera
-- 🖼️ Select images from the gallery
-- 🔍 Zoom and adjust the selected image
+- 📷 Capture fish-eye images using the device camera
+- 🖼️ Select images from the device gallery
+- 🔍 Adjust image position and zoom
 - ✂️ Crop the image before classification
 - 🤖 On-device image classification
 - 📊 Display freshness classification and confidence score
-- ⚡ Fast local inference without requiring an internet connection
+- ⚡ Local inference without requiring an internet connection
 
 ## Screenshots
 
@@ -28,7 +28,7 @@ NilaFresh splash screen displayed when the application is launched.
 
 ### Home Screen
 
-The main screen provides information about the application and allows users to start the image analysis process.
+The main screen provides information about the application and allows users to start the image classification process.
 
 <p align="center">
   <img width="220" alt="Home Screen" src="https://github.com/user-attachments/assets/afc9bbae-6254-49fe-8d3f-92cc4c723a2b" />
@@ -36,29 +36,19 @@ The main screen provides information about the application and allows users to s
 
 ---
 
-### Camera Capture
+### Camera Screen
 
-Users can capture a tilapia eye image directly using the device camera.
-
-<p align="center">
-  <img width="220" alt="Camera Capture" src="https://github.com/user-attachments/assets/f7787ee4-c47e-4178-b0f7-cd5c7db6c5c8" />
-</p>
-
----
-
-### Gallery Selection
-
-Users can select an existing image from the device gallery as an alternative to capturing a new image.
+Users can capture a tilapia fish-eye image using the device camera or select an existing image from the gallery.
 
 <p align="center">
-  <img width="220" alt="Gallery Selection" src="https://github.com/user-attachments/assets/6c448701-57cd-460b-9527-d8ac4abbd27e" />
+  <img width="220" alt="Camera Screen" src="https://github.com/user-attachments/assets/f7787ee4-c47e-4178-b0f7-cd5c7db6c5c8" />
 </p>
 
 ---
 
 ### Image Adjustment
 
-Users can adjust the image position, zoom level, and crop area before classification.
+Users can adjust the image position and zoom level to place the fish eye within the designated area before classification.
 
 <p align="center">
   <img width="220" alt="Image Adjustment" src="https://github.com/user-attachments/assets/0f920692-aa68-4f90-8c41-0c5785974cc6" />
@@ -98,19 +88,22 @@ The application performs image classification directly on the Android device usi
 
 ## Model
 
-NilaFresh uses an **EfficientNetB0** image classification model optimized for on-device inference.
+NilaFresh uses a fine-tuned **EfficientNetB0** image classification model for on-device inference.
 
-The final model was fine-tuned by unfreezing **70 non-BatchNormalization layers**, while BatchNormalization layers were kept frozen.
+Several CNN architectures were evaluated during the model development process. EfficientNetB0 was selected based on validation performance and subsequently optimized and fine-tuned for the final model.
+
+The final configuration fine-tunes **70 non-BatchNormalization layers**, while BatchNormalization layers remain frozen.
 
 ### Model Configuration
 
 | Parameter | Configuration |
 |---|---|
 | Architecture | EfficientNetB0 |
-| Input Size | 224 × 224 pixels |
+| Input Size | 224 × 224 × 3 |
 | Fine-Tuning | 70 non-BatchNormalization layers |
 | Batch Normalization | Frozen |
 | Learning Rate | 3e-5 |
+| Dropout | 0.1 |
 | Number of Classes | 3 |
 | Output | Softmax probabilities |
 
@@ -122,31 +115,34 @@ The three output classes are:
 2 → Tidak Segar
 ```
 
-The trained TensorFlow Lite model is included in the Android project as:
+The final TensorFlow Lite model is included in the Android project as:
 
 ```text
 app/src/main/assets/efficientnetb0_ft70.tflite
 ```
 
-### Model Training
+## Model Development
 
-The model development process consists of:
+The model development process consists of the following stages:
 
 1. Dataset preparation and audit
 2. Stratified dataset splitting
 3. Image preprocessing
 4. Data augmentation
-5. Comparison of CNN architectures
-6. EfficientNetB0 hyperparameter optimization
-7. EfficientNetB0 fine-tuning
-8. Model evaluation
+5. CNN architecture comparison
+6. Model optimization
+7. Fine-tuning
+8. Final model evaluation
 9. TensorFlow Lite conversion
+10. Android integration
 
-The training and experimentation files are provided in the `model/` directory.
+Several CNN architectures were compared during the experiment. EfficientNetB0 was selected based on validation performance and then optimized through hyperparameter experiments and fine-tuning to obtain the final model.
 
-### Model Performance
+The final model was evaluated using a reserved test set that was not used during training or model selection.
 
-The final model was evaluated using **81 test images** that were not used during model training or model selection.
+## Model Performance
+
+The final model was evaluated using **81 test images**.
 
 | Metric | Result |
 |---|---:|
@@ -164,11 +160,11 @@ The final model was evaluated using **81 test images** that were not used during
 | Segar | 59.38% | 82.61% | 69.09% | 23 |
 | Tidak Segar | 94.44% | 68.00% | 79.07% | 25 |
 
-### On-Device Performance
+## On-Device Performance
 
-The TensorFlow Lite model has a file size of **15.97 MB**.
+The final TensorFlow Lite model has a file size of **15.97 MB**.
 
-Inference time was measured using **10 official runs after 3 warm-up runs**.
+Inference performance was measured on the Android device using **10 official runs after 3 warm-up runs**.
 
 | Measurement | Result |
 |---|---:|
@@ -176,25 +172,33 @@ Inference time was measured using **10 official runs after 3 warm-up runs**.
 | Minimum | **58.54 ms** |
 | Maximum | **68.14 ms** |
 
+The inference process is performed locally on the Android device and does not require an internet connection.
+
 ## Dataset
 
 The model was trained using **The Freshness of the Fish Eyes Dataset (FFE)** from Mendeley Data.
 
-The research uses the *Oreochromis niloticus* subset of the dataset. The original dataset is available at:
+This research uses the *Oreochromis niloticus* subset of the dataset.
 
 **DOI:** `10.17632/xzyx7pbr3w.1`
 
 The subset used in this research consists of **805 fish-eye images** divided into three freshness categories:
 
-- Sangat Segar: 328 images
-- Segar: 231 images
-- Tidak Segar: 246 images
+| Class | Number of Images |
+|---|---:|
+| Sangat Segar | 328 |
+| Segar | 231 |
+| Tidak Segar | 246 |
+| **Total** | **805** |
 
 The dataset was divided using a **stratified 70:20:10 split with seed 42**:
 
-- Training: 563 images
-- Validation: 161 images
-- Testing: 81 images
+| Dataset | Number of Images |
+|---|---:|
+| Training | 563 |
+| Validation | 161 |
+| Testing | 81 |
+| **Total** | **805** |
 
 The dataset itself is not included in this repository.
 
@@ -213,11 +217,11 @@ Data augmentation was applied only to the training data using:
 - Zoom up to ±10%
 - Translation up to ±10%
 
-The validation and test datasets were not augmented.
+Validation and test datasets were not augmented.
 
-## Model Development
+## Model Development Workflow
 
-The model development process involved several stages:
+The overall model development and implementation workflow is:
 
 ```text
 Dataset Preparation
@@ -230,9 +234,11 @@ Image Preprocessing
         ↓
 Data Augmentation
         ↓
-Architecture Comparison
+CNN Architecture Comparison
         ↓
-EfficientNetB0 Optimization
+EfficientNetB0 Selection
+        ↓
+Model Optimization
         ↓
 Fine-Tuning
         ↓
@@ -243,7 +249,31 @@ TensorFlow Lite Conversion
 Android Integration
 ```
 
-The final EfficientNetB0 model was selected based on validation performance and subsequently evaluated once on the reserved test set.
+EfficientNetB0 was selected based on validation performance from the architecture comparison. The selected architecture was subsequently optimized and fine-tuned before being evaluated once on the reserved test set.
+
+## Application Workflow
+
+The basic application workflow is:
+
+```text
+Splash
+   ↓
+Home
+   ↓
+Camera / Gallery
+   ↓
+Image Adjustment
+   ↓
+Image Preprocessing
+   ↓
+TensorFlow Lite Model
+   ↓
+Freshness Classification
+   ↓
+Result
+```
+
+The image classification process is performed locally on the Android device.
 
 ## Project Structure
 
@@ -292,35 +322,13 @@ Allow Android Studio to synchronize the Gradle dependencies.
 
 Connect an Android device with USB debugging enabled or use an Android emulator, then run the application from Android Studio.
 
-## How It Works
-
-The basic application workflow is:
-
-```text
-Camera / Gallery
-       ↓
-Image Selection
-       ↓
-Crop & Adjustment
-       ↓
-Image Preprocessing
-       ↓
-TensorFlow Lite Model
-       ↓
-Freshness Classification
-       ↓
-Result & Confidence
-```
-
-All image classification is performed locally on the Android device.
-
 ## Limitations
 
-NilaFresh is designed specifically for classifying **tilapia fish-eye images** into the three available freshness categories.
+NilaFresh is designed specifically for classifying **tilapia fish-eye images** into three freshness categories: Sangat Segar, Segar, and Tidak Segar.
 
-Images outside the intended object of analysis are outside the scope of the classification system and do not have a dedicated **"not a fish eye"** class. Therefore, such images may still be mapped to one of the available freshness classes.
+The application does not include a dedicated class for images that are not fish-eye images. Therefore, images outside the intended object of analysis may still be classified into one of the available freshness categories.
 
-The classification result should therefore be considered as an **assistive indication**, rather than a replacement for professional fish freshness assessment.
+The classification result should be considered an **assistive indication** based on visual characteristics and should not be considered a replacement for professional fish freshness assessment or laboratory testing.
 
 ## Copyright
 
